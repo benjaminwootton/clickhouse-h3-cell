@@ -1,0 +1,225 @@
+:root {
+    --bg: #0f1117;
+    --panel: #161924;
+    --panel-2: #1d212e;
+    --text: #e7eaf2;
+    --muted: #8a93a8;
+    --accent: #ffcc33;
+    --accent-2: #ff7a59;
+    --border: #262b3a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+}
+
+body {
+    display: flex;
+    overflow: hidden;
+}
+
+#sidebar {
+    width: 340px;
+    min-width: 340px;
+    height: 100vh;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    padding: 22px 22px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#sidebar header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+#sidebar header .accent {
+    color: var(--accent);
+}
+
+#sidebar header .tagline {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.control label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.control select,
+.control input[type="range"] {
+    width: 100%;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 14px;
+    accent-color: var(--accent);
+}
+
+.control input[type="range"] {
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.legend h3,
+.cell-info h3 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+}
+
+.legend-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: linear-gradient(to right, #2c3550, #4d6cb0, #b09a3a, #ff7a59, #ff3344);
+}
+
+.legend-labels {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.cell-info {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+
+.cell-info .empty {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.cell-info dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    row-gap: 6px;
+    column-gap: 8px;
+}
+
+.cell-info dt {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.cell-info dd {
+    margin: 0;
+    font-size: 12px;
+    word-break: break-all;
+    font-variant-numeric: tabular-nums;
+}
+
+.cell-info dd code {
+    font-size: 11px;
+    background: rgba(255, 204, 51, 0.08);
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: var(--accent);
+}
+
+.cell-info ul {
+    margin: 8px 0 0;
+    padding-left: 16px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+footer code {
+    background: var(--panel-2);
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 10.5px;
+    color: var(--accent);
+}
+
+footer .dim {
+    line-height: 1.5;
+}
+
+#map {
+    flex: 1;
+    height: 100vh;
+    background: #0a0d14;
+}
+
+/* Leaflet popup theming */
+.leaflet-popup-content-wrapper {
+    background: var(--panel-2);
+    color: var(--text);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.leaflet-popup-tip {
+    background: var(--panel-2);
+}
+
+.leaflet-popup-content {
+    margin: 10px 12px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.leaflet-popup-content strong {
+    color: var(--accent);
+}
+
+.leaflet-control-attribution {
+    background: rgba(15, 17, 23, 0.7) !important;
+    color: var(--muted) !important;
+}
+
+.leaflet-control-attribution a {
+    color: var(--accent) !important;
+}

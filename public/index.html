@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClickHouse H3 Cell Explorer</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+    <aside id="sidebar">
+        <header>
+            <h1>ClickHouse <span class="accent">H3</span></h1>
+            <p class="tagline">Hexagonal grid analytics, server-side.</p>
+        </header>
+
+        <section class="control">
+            <label for="city">City</label>
+            <select id="city"></select>
+        </section>
+
+        <section class="control">
+            <label for="category">Category</label>
+            <select id="category">
+                <option value="all">All categories</option>
+                <option value="restaurant">Restaurants</option>
+                <option value="cafe">Cafés</option>
+                <option value="shop">Shops</option>
+                <option value="hotel">Hotels</option>
+                <option value="transit">Transit</option>
+                <option value="park">Parks</option>
+                <option value="museum">Museums</option>
+            </select>
+        </section>
+
+        <section class="control">
+            <label for="resolution">Resolution: <span id="res-value">8</span></label>
+            <input type="range" id="resolution" min="5" max="11" value="8" step="1" />
+            <div class="hint" id="res-info">—</div>
+        </section>
+
+        <section class="control">
+            <label for="kring">k-ring radius: <span id="k-value">1</span></label>
+            <input type="range" id="kring" min="0" max="4" value="1" step="1" />
+            <div class="hint">Click a cell to highlight its k-ring neighbours.</div>
+        </section>
+
+        <section class="legend">
+            <h3>POI density</h3>
+            <div class="legend-bar"></div>
+            <div class="legend-labels"><span>low</span><span>high</span></div>
+        </section>
+
+        <section id="cell-info" class="cell-info">
+            <h3>Selected cell</h3>
+            <div class="empty">Click a hex to see details.</div>
+        </section>
+
+        <footer>
+            <div class="meta"><span id="cell-count">0</span> cells from ClickHouse</div>
+            <div class="meta dim">Functions used: <code>geoToH3</code>, <code>h3ToGeoBoundary</code>, <code>h3kRing</code>, <code>h3ToParent</code>, <code>h3HexAreaKm2</code>, <code>h3GetResolution</code>, <code>h3IsPentagon</code>, <code>h3GetBaseCell</code></div>
+        </footer>
+    </aside>
+
+    <main id="map"></main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/app.js"></script>
+</body>
+</html>

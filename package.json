@@ -1,0 +1,19 @@
+{
+  "name": "clickhouse-h3-cell",
+  "version": "1.0.0",
+  "description": "Web app demonstrating ClickHouse H3 cell functions on an interactive map",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "init-db": "clickhouse-client --multiquery < schema/init.sql"
+  },
+  "keywords": ["clickhouse", "h3", "geospatial", "map", "uber-h3"],
+  "author": "Benjamin Wootton",
+  "license": "MIT",
+  "dependencies": {
+    "@clickhouse/client": "^1.7.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  }
+}
